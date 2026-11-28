@@ -1,5 +1,6 @@
 #define QUICK_TAP_TERM 0
 #define TAP_CODE_DELAY 20
+#define LEADER_NO_TIMEOUT
 
 #define TAPPING_TERM 200
 #define PERMISSIVE_HOLD
