@@ -42,6 +42,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_B,    KC_G,    KC_Z,    KC_X,    KC_C,    KC_V,                         KC_N,    KC_M,    KC_COMMA,KC_DOT,  _______, _______,
                                                      KC_SPC,  KC_LALT,    _______, _______
     ),
+    [5] = LAYOUT(
+    KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
+    KC_TAB,  KC_X,    KC_K,    KC_L,    KC_C,    KC_P,                         KC_Z,    KC_Y,    KC_O,    KC_H,    KC_COMM, KC_BSLS,
+    SH_OS,   KC_N,    KC_T,    KC_R,    KC_D,    KC_M,                         KC_QUOTE,KC_S,    KC_A,    KC_E,    KC_I,    KC_SLSH,
+    KC_LGUI, KC_B,    KC_V,    KC_J,    KC_G,    KC_W,                         KC_Q,    KC_F,    KC_U,    KC_SCLN, KC_DOT,  LEADER,
+                            LT(1,KC_SPACE), LT(3, KC_ENTER),           LT(2, KC_BSPC), QK_AREP
+    ),
 };
 
 
@@ -66,13 +73,37 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     return true;
 }
 
+// Using alt repeat key as magic key
+// Repeat if no rules match
+uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
+    switch (keycode) {
+        case KC_QUOTE: return KC_S;
+        case KC_A: return KC_U;
+        case KC_B: return KC_L;
+        case KC_G: return KC_L;
+        case KC_H: return KC_E;
+        case KC_M: return KC_P;
+        case KC_O: return KC_U;
+        case KC_R: return KC_L;
+        case KC_U: return KC_A;
+        case KC_W: return KC_L;
+        case KC_Y: return KC_S;
+    }
 
-// Note COMBO_ONLY_FROM_LAYER config could reduce these to one combo
+    return keycode;
+}
+
+
+// Note COMBO_ONLY_FROM_LAYER config could reduce these to one combo each
 const uint16_t PROGMEM GAM_ON[]  = {KC_Q, KC_M, KC_W, COMBO_END};
 const uint16_t PROGMEM GAM_OFF[] = {KC_Z, KC_X, KC_C, COMBO_END};
+const uint16_t PROGMEM CHOG_ON[]  = {KC_Y, KC_O, KC_U, COMBO_END};
+const uint16_t PROGMEM CHOG_OFF[] = {KC_Y, KC_O, KC_H, COMBO_END};
 combo_t key_combos[] = {
     COMBO(GAM_ON, TG(4)),
     COMBO(GAM_OFF, TG(4)),
+    COMBO(CHOG_ON, TG(5)),
+    COMBO(CHOG_OFF, TG(5)),
 };
 
 
