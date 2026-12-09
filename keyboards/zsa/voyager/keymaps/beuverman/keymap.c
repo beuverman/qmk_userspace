@@ -72,13 +72,13 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
     switch (keycode) {
         // Chog magic rules
         case KC_QUOTE: return KC_S;
-        case KC_A: return KC_U;
+        case RCTL_T(KC_A): return KC_U;
         case KC_B: return KC_L;
         case KC_G: return KC_L;
         case KC_H: return KC_E;
         case KC_M: return KC_P;
         case KC_O: return KC_U;
-        case KC_R: return KC_L;
+        case LCTL_T(KC_R): return KC_L;
         case KC_U: return KC_A;
         case KC_W: return KC_L;
         case KC_Y: return KC_S;
@@ -87,10 +87,8 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
         case KC_Q: return KC_U;
         case LGUI_T(KC_N): return KC_N;
         case LALT_T(KC_T): return KC_T;
-        case LCTL_T(KC_R): return KC_R;
         case LSFT_T(KC_D): return KC_D;
         case RSFT_T(KC_S): return KC_S;
-        case RCTL_T(KC_A): return KC_A;
         case RALT_T(KC_E): return KC_E;
         case RGUI_T(KC_I): return KC_I;
     }
