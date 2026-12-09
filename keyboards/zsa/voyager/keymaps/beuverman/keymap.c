@@ -98,8 +98,12 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
 
 
 const uint16_t PROGMEM GAM_TOGG[]  = {KC_V, KC_J, KC_G, COMBO_END};
+const uint16_t PROGMEM SC_OSL[]    = {KC_G, KC_W, COMBO_END};
+const uint16_t PROGMEM LYR_LCK[]   = {KC_B, KC_V, COMBO_END};
 combo_t key_combos[] = {
     COMBO(GAM_TOGG, TG(4)),
+    COMBO(SC_OSL, OSL(2)),
+    COMBO(LYR_LCK, QK_LLCK),
 };
 
 
