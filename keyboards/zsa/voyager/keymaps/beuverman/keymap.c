@@ -97,12 +97,9 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
 }
 
 
-// Note COMBO_ONLY_FROM_LAYER config could reduce these to one combo each
-const uint16_t PROGMEM GAM_ON[]  = {KC_Q, KC_M, KC_W, COMBO_END};
-const uint16_t PROGMEM GAM_OFF[] = {KC_Z, KC_X, KC_C, COMBO_END};
+const uint16_t PROGMEM GAM_TOGG[]  = {KC_V, KC_J, KC_G, COMBO_END};
 combo_t key_combos[] = {
-    COMBO(GAM_ON, TG(4)),
-    COMBO(GAM_OFF, TG(4)),
+    COMBO(GAM_TOGG, TG(4)),
 };
 
 
