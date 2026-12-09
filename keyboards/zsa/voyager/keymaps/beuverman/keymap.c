@@ -77,6 +77,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // Repeat if no rules match
 uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
     switch (keycode) {
+        // Chog magic rules
         case KC_QUOTE: return KC_S;
         case KC_A: return KC_U;
         case KC_B: return KC_L;
@@ -88,6 +89,9 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
         case KC_U: return KC_A;
         case KC_W: return KC_L;
         case KC_Y: return KC_S;
+
+        // Additional rules
+        case KC_Q: return KC_U;
     }
 
     return keycode;
