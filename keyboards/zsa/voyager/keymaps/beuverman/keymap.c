@@ -8,10 +8,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Left hand to shortcuts?
     [0] = LAYOUT(
         KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
-        KC_TAB,  KC_B,    KC_L,    KC_D,    KC_C,    KC_V,                         KC_J,    KC_Y,    KC_O,    KC_U,    KC_SCLN, KC_BSLS,
-        SH_OS,   LGUI_T(KC_N),LALT_T(KC_R),LCTL_T(KC_T),LSFT_T(KC_S),KC_G,         KC_P,RSFT_T(KC_H),RCTL_T(KC_A),RALT_T(KC_E),RGUI_T(KC_I),KC_QUOTE,
-        KC_LGUI, KC_X,    KC_Q,    KC_M,    KC_W,    KC_Z,                         KC_K,    KC_F,    KC_COMMA,KC_DOT,  KC_SLSH, LEADER,
-                                LT(1,KC_SPACE), LT(3, OSL(2)),           LT(2, KC_ENTER), LSFT_T(KC_BSPC)
+        KC_TAB,  KC_X,    KC_K,    KC_L,    KC_C,    KC_P,                         KC_Z,    KC_Y,    KC_O,    KC_H,    KC_COMM, KC_BSLS,
+        SH_OS,   LGUI_T(KC_N),LALT_T(KC_T),LCTL_T(KC_R),LSFT_T(KC_D),KC_M,         KC_QUOTE,RSFT_T(KC_S),RCTL_T(KC_A),RALT_T(KC_E),RGUI_T(KC_I),KC_SLSH,
+        KC_LGUI, KC_B,    KC_V,    KC_J,    KC_G,    KC_W,                         KC_Q,    KC_F,    KC_U,    KC_SCLN, KC_DOT,  LEADER,
+                                LT(1,KC_SPACE), LT(3, KC_ENTER),           LT(2, KC_BSPC), QK_AREP
     ),
     [1] = LAYOUT(
         KC_ESC,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                        KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
@@ -41,13 +41,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LCTL, KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,                         KC_H,    KC_J,    KC_K,    KC_L,    _______, _______,
         KC_B,    KC_G,    KC_Z,    KC_X,    KC_C,    KC_V,                         KC_N,    KC_M,    KC_COMMA,KC_DOT,  _______, _______,
                                                      KC_SPC,  KC_LALT,    _______, _______
-    ),
-    [5] = LAYOUT(
-    KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
-    KC_TAB,  KC_X,    KC_K,    KC_L,    KC_C,    KC_P,                         KC_Z,    KC_Y,    KC_O,    KC_H,    KC_COMM, KC_BSLS,
-    SH_OS,   LGUI_T(KC_N),LALT_T(KC_T),LCTL_T(KC_R),LSFT_T(KC_D),KC_M,         KC_QUOTE,RSFT_T(KC_S),RCTL_T(KC_A),RALT_T(KC_E),RGUI_T(KC_I),KC_SLSH,
-    KC_LGUI, KC_B,    KC_V,    KC_J,    KC_G,    KC_W,                         KC_Q,    KC_F,    KC_U,    KC_SCLN, KC_DOT,  LEADER,
-                            LT(1,KC_SPACE), LT(3, KC_ENTER),           LT(2, KC_BSPC), QK_AREP
     ),
 };
 
@@ -109,13 +102,9 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
 // Note COMBO_ONLY_FROM_LAYER config could reduce these to one combo each
 const uint16_t PROGMEM GAM_ON[]  = {KC_Q, KC_M, KC_W, COMBO_END};
 const uint16_t PROGMEM GAM_OFF[] = {KC_Z, KC_X, KC_C, COMBO_END};
-const uint16_t PROGMEM CHOG_ON[]  = {KC_Y, KC_O, KC_U, COMBO_END};
-const uint16_t PROGMEM CHOG_OFF[] = {KC_Y, KC_O, KC_H, COMBO_END};
 combo_t key_combos[] = {
     COMBO(GAM_ON, TG(4)),
     COMBO(GAM_OFF, TG(4)),
-    COMBO(CHOG_ON, TG(5)),
-    COMBO(CHOG_OFF, TG(5)),
 };
 
 
