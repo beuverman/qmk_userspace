@@ -184,7 +184,8 @@ const key_override_t override_8 = ko_make_basic(MOD_MASK_SHIFT, KC_8, KC_8);
 const key_override_t override_9 = ko_make_basic(MOD_MASK_SHIFT, KC_9, KC_9);
 const key_override_t override_0 = ko_make_basic(MOD_MASK_SHIFT, KC_0, KC_0);
 
-const key_override_t override_bspc = ko_make_basic(MOD_MASK_SHIFT, KC_BSPC, KC_DEL);
+// This loses the layer tap functionality in the override
+const key_override_t override_bspc = ko_make_basic(MOD_MASK_SHIFT, LT(2, KC_BSPC), KC_DEL);
 
 // This globally defines all key overrides to be used
 const key_override_t *key_overrides[] = {
