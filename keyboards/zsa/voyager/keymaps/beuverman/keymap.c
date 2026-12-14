@@ -4,6 +4,26 @@ enum custom_keycodes {
     USR_NAME = SAFE_RANGE,
 };
 
+typedef struct {
+    uint16_t keycode;
+    uint8_t  mod;
+    uint16_t timer;
+    bool     active;
+    bool     chorded;
+} hrm_oneshot_state_t;
+
+static hrm_oneshot_state_t hrm_states[] = {
+    { LGUI_T(KC_N), KC_LGUI, 0, false, false },
+    { LALT_T(KC_T), KC_LALT, 0, false, false },
+    { LCTL_T(KC_R), KC_LCTL, 0, false, false },
+    { LSFT_T(KC_D), KC_LSFT, 0, false, false },
+    { RSFT_T(KC_S), KC_RSFT, 0, false, false },
+    { RCTL_T(KC_A), KC_RCTL, 0, false, false },
+    { RALT_T(KC_E), KC_RALT, 0, false, false },
+    { RGUI_T(KC_I), KC_RGUI, 0, false, false },
+};
+
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Left hand to shortcuts?
     [0] = LAYOUT(
@@ -55,14 +75,60 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 }
 
 
+static hrm_oneshot_state_t *find_hrm_state(uint16_t keycode) {
+    for (size_t i = 0; i < ARRAY_SIZE(hrm_states); i++) {
+        if (hrm_states[i].keycode == keycode) {
+            return &hrm_states[i];
+        }
+    }
+    return NULL;
+}
+
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    // Any other key pressed while a mod-tap key is held counts as a chord
+    if (record->event.pressed) {
+        for (size_t i = 0; i < ARRAY_SIZE(hrm_states); i++) {
+            if (hrm_states[i].active) {
+                hrm_states[i].chorded = true;
+            }
+        }
+    }
+
+    hrm_oneshot_state_t *state = find_hrm_state(keycode);
+
+    if (state != NULL) {
+        if (record->event.pressed) {
+            state->timer   = record->event.time;
+            state->active  = true;
+            state->chorded = false;
+        } else {
+            bool was_active = state->active;
+            bool was_chorded = state->chorded;
+            uint16_t elapsed = timer_elapsed(state->timer);
+            uint16_t term = GET_TAPPING_TERM(keycode, record);
+
+            state->active  = false;
+            state->chorded = false;
+
+            // Only convert to a one-shot mod if held past TAPPING_TERM without chording
+            if (was_active && !was_chorded && record->tap.count == 0 && elapsed >= term) {
+                unregister_mods(MOD_BIT(state->mod));
+                set_oneshot_mods(MOD_BIT(state->mod));
+                return false;
+            }
+        }
+        return true;
+    }
+
     switch (keycode) {
         case USR_NAME:
             if (record->event.pressed) {
                 SEND_STRING("TheNamel3s5One");
             }
-            return false; 
+            return false;
     }
+
     return true;
 }
 
