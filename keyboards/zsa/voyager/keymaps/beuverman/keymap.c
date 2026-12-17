@@ -157,6 +157,10 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
         case RSFT_T(KC_S): return KC_S;
         case RALT_T(KC_E): return KC_E;
         case RGUI_T(KC_I): return KC_I;
+        case LT(1, KC_SPACE):
+        case LT(3, KC_ENTER):
+            set_oneshot_mods(MOD_BIT(KC_LSFT));
+            return KC_NO;
     }
 
     return keycode;
