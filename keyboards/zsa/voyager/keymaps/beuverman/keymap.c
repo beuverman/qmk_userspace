@@ -1,5 +1,7 @@
 #include QMK_KEYBOARD_H
 
+#define MAGIC_TIMEOUT 3000
+
 enum custom_keycodes {
     USR_NAME = SAFE_RANGE,
 };
@@ -22,6 +24,8 @@ static hrm_oneshot_state_t hrm_states[] = {
     { RALT_T(KC_E), KC_RALT, 0, false, false },
     { RGUI_T(KC_I), KC_RGUI, 0, false, false },
 };
+
+static uint16_t magic_timer = 0;
 
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -86,8 +90,10 @@ static hrm_oneshot_state_t *find_hrm_state(uint16_t keycode) {
 
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    // Any other key pressed while a mod-tap key is held counts as a chord
     if (record->event.pressed) {
+        magic_timer = record->event.time;
+
+        // Any other key pressed while a mod-tap key is held counts as a chord
         for (size_t i = 0; i < ARRAY_SIZE(hrm_states); i++) {
             if (hrm_states[i].active) {
                 hrm_states[i].chorded = true;
@@ -135,6 +141,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // Using alt repeat key as magic key
 // Repeat if no rules match
 uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
+    uint16_t elapsed = timer_elapsed(magic_timer);
+
+    if (elapsed > MAGIC_TIMEOUT) {
+        set_oneshot_mods(MOD_BIT(KC_LSFT));
+        return KC_NO;
+    }
+
     switch (keycode) {
         // Chog magic rules
         case LT(1,KC_QUOTE): return KC_S;
