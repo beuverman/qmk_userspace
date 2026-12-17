@@ -30,7 +30,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
         KC_TAB,  KC_X,    KC_K,    KC_L,    KC_C,    KC_P,                         KC_Z,    KC_Y,    KC_O,    KC_H,    KC_SCLN, KC_BSLS,
         SH_OS,   LGUI_T(KC_N),LALT_T(KC_T),LCTL_T(KC_R),LSFT_T(KC_D),LT(1,KC_M),   LT(1,KC_QUOTE),RSFT_T(KC_S),RCTL_T(KC_A),RALT_T(KC_E),RGUI_T(KC_I),KC_SLSH,
-        KC_LGUI, KC_B,    KC_V,    KC_J,    KC_G,    KC_W,                         KC_Q,    KC_F,    KC_U,    KC_COMM, KC_DOT,  LEADER,
+        KC_LGUI, KC_B,    KC_V,    KC_J,    KC_G,    KC_W,                         KC_Q,    KC_F,    KC_U,    LEADER,  KC_DOT,  CW_TOGG,
                                 LT(1,KC_SPACE), LT(3, KC_ENTER),           LT(2, KC_BSPC), QK_AREP
     ),
     [1] = LAYOUT(

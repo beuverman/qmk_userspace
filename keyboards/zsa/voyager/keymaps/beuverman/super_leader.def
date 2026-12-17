@@ -2,3 +2,6 @@ SEQ_STR(tno, (KC_T, KC_N, KC_O), "TheNamel3s5One")
 SEQ_STR(ge,  (KC_G, KC_E),       "thenamel3s5one@gmail.com")
 SEQ_STR(pe,  (KC_P, KC_E),       "brandoneuv@gmail.com")
 SEQ_STR(so,  (KC_S, KC_O),       "Best regards,\nBrandon Euverman")
+
+// LEADER acts like KC_COMMA, unless there is a longer matching sequence.
+SEQ_KEY(leader_default, (), KC_COMMA)
