@@ -1,3 +1,4 @@
 {
-    "modules": ["getreuer/super_leader"]
+    "modules": ["getreuer/custom_shift_keys",
+                "getreuer/super_leader"]
 }
