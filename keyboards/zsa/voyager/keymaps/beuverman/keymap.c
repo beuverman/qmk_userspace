@@ -40,8 +40,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [1] = LAYOUT(
         KC_ESC,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                        KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
         _______, KC_GRV,  KC_LABK, KC_RABK, KC_MINS, KC_PIPE,                      KC_QUES, KC_LCBR, KC_RCBR, KC_DLR,  KC_BSLS, KC_F12,
-        _______, KC_EXLM, KC_ASTR, KC_SLASH,KC_EQL,  KC_AMPR,                      KC_HASH, KC_LPRN, KC_RPRN, KC_SCLN, KC_DQUO, KC_UNDS,
-        _______, KC_TILD, KC_PLUS, KC_LBRC, KC_RBRC, KC_PERC,                      KC_AT,   KC_COLN, KC_COMMA,KC_DOT,  KC_QUOTE,KC_CIRC,
+        _______, KC_EXLM, KC_ASTR, KC_SLASH,KC_EQL,  KC_AMPR,                      KC_HASH, KC_LPRN, KC_RPRN, KC_SCLN, KC_UNDS, KC_QUOTE,
+        _______, KC_TILD, KC_PLUS, KC_LBRC, KC_RBRC, KC_PERC,                      KC_AT,   KC_COLN, KC_DQUO, KC_COMMA,KC_DOT,  KC_CIRC,
                                                      _______, _______,    _______, _______
     ),
     // rgb controls
@@ -172,6 +172,9 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
         case RGUI_T(KC_I): return KC_I;
         case LT(1, KC_SPACE):
         case LT(3, KC_ENTER):
+        case LT(2, KC_BSPC):
+        case KC_COMM: // Solely to fix issue with leader key on comma
+        case KC_DQUO:
             set_oneshot_mods(MOD_BIT(KC_LSFT));
             return KC_NO;
     }
