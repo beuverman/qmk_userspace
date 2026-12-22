@@ -141,8 +141,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // Using alt repeat key as magic key
 // Repeat if no rules match
 uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
-    uint16_t elapsed = timer_elapsed(magic_timer);
+    uint8_t current_mods = get_mods();
+    if (current_mods != 0) {
+        return KC_TAB;
+    }
 
+    uint16_t elapsed = timer_elapsed(magic_timer);
     if (elapsed > MAGIC_TIMEOUT) {
         set_oneshot_mods(MOD_BIT(KC_LSFT));
         return KC_NO;
