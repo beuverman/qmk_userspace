@@ -2,6 +2,9 @@
 
 #define MAGIC_TIMEOUT 3000
 
+#define MOD_MASK_LEFT 15
+#define MOD_MASK_RIGHT 240
+
 enum custom_keycodes {
     USR_NAME = SAFE_RANGE,
 };
@@ -133,6 +136,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 SEND_STRING("TheNamel3s5One");
             }
             return false;
+        case LT(1, KC_SPACE):
+            uint8_t mods = get_mods();
+            uint8_t masked = mods & MOD_MASK_LEFT;
+            if (masked !=0 && record->event.pressed && record->tap.count) {
+                set_mods(masked);
+                tap_code16(KC_TAB);
+                set_mods(mods);
+                return false;
+            }
     }
 
     return true;
